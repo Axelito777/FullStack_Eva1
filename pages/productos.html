@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - MTB Components</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    backgroundImage: {
+                        'sunset-gradient': 'linear-gradient(to bottom, #FF7F50, #FFA500, #32CD32, #228B22)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-sunset-gradient min-h-screen">
+    
+    <!-- Navegación Principal -->
+    <nav class="sticky top-0 bg-orange-500/90 backdrop-blur-sm z-30 py-4 shadow-lg">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center space-x-8">
+                <a href="../index.html" class="text-white font-semibold text-lg hover:text-green-200 transition-colors duration-300 px-6 py-2 rounded-lg hover:bg-white/10">
+                    Inicio
+                </a>
+                <a href="#productos" class="text-white font-semibold text-lg bg-white/20 px-6 py-2 rounded-lg">
+                    Productos
+                </a>
+                <a href="contacto.html" class="text-white font-semibold text-lg hover:text-green-200 transition-colors duration-300 px-6 py-2 rounded-lg hover:bg-white/10">
+                    Contacto
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header de Productos -->
+    <header class="py-16 text-center">
+        <div class="container mx-auto px-6">
+            <h1 class="text-5xl md:text-6xl font-bold text-white mb-4 drop-shadow-2xl">
+                Nuestros Productos
+            </h1>
+            <p class="text-xl text-white/90 drop-shadow-lg">
+                Componentes de alta calidad para tu MTB
+            </p>
+        </div>
+    </header>
+
+    <!-- Filtro por Categorías -->
+    <main class="container mx-auto px-6 pb-16">
+        
+        <!-- Selector de Categorías -->
+        <section class="mb-12">
+            <div class="relative inline-block">
+                <button 
+                    id="categoryButton" 
+                    onclick="toggleCategories()" 
+                    class="bg-white/90 backdrop-blur-sm border-4 border-orange-400 rounded-xl px-8 py-4 text-lg font-semibold text-gray-800 shadow-xl hover:bg-white transition-all duration-300 flex items-center space-x-2"
+                >
+                    <span id="selectedCategory">Todas las Categorías</span>
+                    <svg id="categoryArrow" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                
+                <!-- Lista de Categorías -->
+                <div id="categoryList" class="absolute top-full left-0 mt-2 bg-white/95 backdrop-blur-sm border-4 border-orange-400 rounded-xl shadow-2xl hidden min-w-full z-20">
+                    <ul class="py-2">
+                        <li><button onclick="filterProducts('all')" class="w-full px-6 py-3 text-left hover:bg-orange-100 transition-colors duration-200">Todas las Categorías</button></li>
+                        <li><button onclick="filterProducts('cascos')" class="w-full px-6 py-3 text-left hover:bg-orange-100 transition-colors duration-200">Cascos</button></li>
+                        <li><button onclick="filterProducts('pedales')" class="w-full px-6 py-3 text-left hover:bg-orange-100 transition-colors duration-200">Pedales</button></li>
+                        <li><button onclick="filterProducts('cadenas')" class="w-full px-6 py-3 text-left hover:bg-orange-100 transition-colors duration-200">Cadenas</button></li>
+                        <li><button onclick="filterProducts('mazas')" class="w-full px-6 py-3 text-left hover:bg-orange-100 transition-colors duration-200">Mazas/Bujes</button></li>
+                        <li><button onclick="filterProducts('neumaticos')" class="w-full px-6 py-3 text-left hover:bg-orange-100 transition-colors duration-200">Neumáticos</button></li>
+                        <li><button onclick="filterProducts('frenos')" class="w-full px-6 py-3 text-left hover:bg-orange-100 transition-colors duration-200">Frenos</button></li>
+                        <li><button onclick="filterProducts('cambios')" class="w-full px-6 py-3 text-left hover:bg-orange-100 transition-colors duration-200">Cambios/Desviadores</button></li>
+                        <li><button onclick="filterProducts('bielas')" class="w-full px-6 py-3 text-left hover:bg-orange-100 transition-colors duration-200">Bielas/Platos</button></li>
+                        <li><button onclick="filterProducts('manillares')" class="w-full px-6 py-3 text-left hover:bg-orange-100 transition-colors duration-200">Manillares</button></li>
+                        <li><button onclick="filterProducts('suspensiones')" class="w-full px-6 py-3 text-left hover:bg-orange-100 transition-colors duration-200">Suspensiones</button></li>
+                        <li><button onclick="filterProducts('horquillas')" class="w-full px-6 py-3 text-left hover:bg-orange-100 transition-colors duration-200">Horquillas</button></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid de Productos -->
+        <section id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+            
+            <!-- Producto 1 - Casco -->
+            <article class="product-card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300" data-category="cascos">
+                <div class="relative">
+                    <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                        <span class="text-4xl">🪖</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2">Casco MTB Pro Trail</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                        <span class="text-gray-600 text-sm ml-2">(4.8)</span>
+                    </div>
+                    <p class="text-orange-600 font-bold text-lg">$89.990</p>
+                </div>
+            </article>
+
+            <!-- Producto 2 - Pedales -->
+            <article class="product-card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300" data-category="pedales">
+                <div class="relative">
+                    <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                        <span class="text-4xl">🦶</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2">Pedales Clipless XTR</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                        <span class="text-gray-600 text-sm ml-2">(4.9)</span>
+                    </div>
+                    <p class="text-orange-600 font-bold text-lg">$129.990</p>
+                </div>
+            </article>
+
+            <!-- Producto 3 - Cadena -->
+            <article class="product-card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300" data-category="cadenas">
+                <div class="relative">
+                    <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                        <span class="text-4xl">⛓️</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2">Cadena SRAM Eagle 12V</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                        <span class="text-gray-600 text-sm ml-2">(4.7)</span>
+                    </div>
+                    <p class="text-orange-600 font-bold text-lg">$45.990</p>
+                </div>
+            </article>
+
+            <!-- Producto 4 - Mazas -->
+            <article class="product-card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300" data-category="mazas">
+                <div class="relative">
+                    <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                        <span class="text-4xl">⚙️</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2">Mazas DT Swiss 350</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                        <span class="text-gray-600 text-sm ml-2">(4.6)</span>
+                    </div>
+                    <p class="text-orange-600 font-bold text-lg">$199.990</p>
+                </div>
+            </article>
+
+            <!-- Producto 5 - Neumático -->
+            <article class="product-card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300" data-category="neumaticos">
+                <div class="relative">
+                    <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                        <span class="text-4xl">🛞</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2">Neumático Maxxis 29"</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                        <span class="text-gray-600 text-sm ml-2">(4.8)</span>
+                    </div>
+                    <p class="text-orange-600 font-bold text-lg">$65.990</p>
+                </div>
+            </article>
+
+            <!-- Producto 6 - Frenos -->
+            <article class="product-card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300" data-category="frenos">
+                <div class="relative">
+                    <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                        <span class="text-4xl">🛑</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2">Frenos Shimano XT</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                        <span class="text-gray-600 text-sm ml-2">(4.9)</span>
+                    </div>
+                    <p class="text-orange-600 font-bold text-lg">$159.990</p>
+                </div>
+            </article>
+
+            <!-- Producto 7 - Cambios -->
+            <article class="product-card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300" data-category="cambios">
+                <div class="relative">
+                    <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                        <span class="text-4xl">🔧</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2">Cambio SRAM GX Eagle</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                        <span class="text-gray-600 text-sm ml-2">(4.5)</span>
+                    </div>
+                    <p class="text-orange-600 font-bold text-lg">$189.990</p>
+                </div>
+            </article>
+
+            <!-- Producto 8 - Bielas -->
+            <article class="product-card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300" data-category="bielas">
+                <div class="relative">
+                    <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                        <span class="text-4xl">⚙️</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2">Bielas Race Face</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                        <span class="text-gray-600 text-sm ml-2">(4.4)</span>
+                    </div>
+                    <p class="text-orange-600 font-bold text-lg">$149.990</p>
+                </div>
+            </article>
+
+            <!-- Producto 9 - Manillares -->
+            <article class="product-card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300" data-category="manillares">
+                <div class="relative">
+                    <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                        <span class="text-4xl">🚴</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2">Manillar Carbon Pro</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                        <span class="text-gray-600 text-sm ml-2">(4.7)</span>
+                    </div>
+                    <p class="text-orange-600 font-bold text-lg">$89.990</p>
+                </div>
+            </article>
+
+            <!-- Producto 10 - Suspensión -->
+            <article class="product-card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300" data-category="suspensiones">
+                <div class="relative">
+                    <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                        <span class="text-4xl">🔩</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2">Amortiguador Fox Float</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                        <span class="text-gray-600 text-sm ml-2">(4.8)</span>
+                    </div>
+                    <p class="text-orange-600 font-bold text-lg">$299.990</p>
+                </div>
+            </article>
+
+            <!-- Producto 11 - Horquilla -->
+            <article class="product-card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300" data-category="horquillas">
+                <div class="relative">
+                    <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                        <span class="text-4xl">🔱</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2">Horquilla RockShox Pike</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                        <span class="text-gray-600 text-sm ml-2">(4.9)</span>
+                    </div>
+                    <p class="text-orange-600 font-bold text-lg">$599.990</p>
+                </div>
+            </article>
+
+            <!-- Producto 12 - Segundo Casco -->
+            <article class="product-card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300" data-category="cascos">
+                <div class="relative">
+                    <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
+                        <span class="text-4xl">🪖</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2">Casco Enduro Shield</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                        <span class="text-gray-600 text-sm ml-2">(4.6)</span>
+                    </div>
+                    <p class="text-orange-600 font-bold text-lg">$119.990</p>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/90 backdrop-blur-sm text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Información de Contacto -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-orange-400">MTB Components</h3>
+                    <p class="text-gray-300 mb-2">📍 Santiago, Chile</p>
+                    <p class="text-gray-300 mb-2">📞 +56 9 1234 5678</p>
+                    <p class="text-gray-300">✉️ info@mtbcomponents.cl</p>
+                </div>
+
+                <!-- Enlaces Rápidos -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-green-400">Enlaces Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="../index.html" class="text-gray-300 hover:text-orange-400 transition-colors">Inicio</a></li>
+                        <li><a href="#productos" class="text-gray-300 hover:text-orange-400 transition-colors">Productos</a></li>
+                        <li><a href="contacto.html" class="text-gray-300 hover:text-orange-400 transition-colors">Contacto</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-orange-400 transition-colors">Garantías</a></li>
+                    </ul>
+                </div>
+
+                <!-- Redes Sociales -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-green-400">Síguenos</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center hover:bg-orange-600 transition-colors" title="Instagram">
+                            <span class="text-xl">📷</span>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors" title="Facebook">
+                            <span class="text-xl">📘</span>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-blue-400 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors" title="Twitter">
+                            <span class="text-xl">🐦</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 MTB Components. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/productos.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTB Components - Componentes de Bicicleta de Montaña</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    backgroundImage: {
+                        'sunset-gradient': 'linear-gradient(to bottom, #FF7F50, #FFA500, #32CD32, #228B22)',
+                        'hero-overlay': 'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.2))'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-sunset-gradient min-h-screen">
+    
+    <!-- Header con GIF y Nombre de la Tienda -->
+    <header class="relative h-96 w-full overflow-hidden">
+        <div class="absolute inset-0 bg-hero-overlay z-10"></div>
+        <img src="assets/imagenes/gif-hero.gif" alt="MTB en Acción" class="w-full h-full object-cover">
+        <div class="absolute inset-0 z-20 flex items-center justify-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-white text-center drop-shadow-2xl">
+                MTB COMPONENTS
+            </h1>
+        </div>
+    </header>
+
+    <!-- Navegación Principal -->
+    <nav class="sticky top-0 bg-orange-500/90 backdrop-blur-sm z-30 py-4 shadow-lg">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center space-x-8">
+                <a href="#home" class="text-white font-semibold text-lg hover:text-green-200 transition-colors duration-300 px-6 py-2 rounded-lg hover:bg-white/10">
+                    Inicio
+                </a>
+                <a href="pages/productos.html" class="text-white font-semibold text-lg hover:text-green-200 transition-colors duration-300 px-6 py-2 rounded-lg hover:bg-white/10">
+                    Productos
+                </a>
+                <a href="pages/contacto.html" class="text-white font-semibold text-lg hover:text-green-200 transition-colors duration-300 px-6 py-2 rounded-lg hover:bg-white/10">
+                    Contacto
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección de Tarjetas Informativas -->
+    <main class="container mx-auto px-6 py-16">
+        
+        <!-- Tarjetas Expandibles -->
+        <section class="mb-20">
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Tarjeta 1: Quiénes Somos -->
+                <div class="card-container">
+                    <div class="card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-orange-400 shadow-xl overflow-hidden transition-all duration-500 cursor-pointer" onclick="expandCard(1)">
+                        <div class="card-header p-8 text-center">
+                            <div class="w-16 h-16 bg-orange-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <span class="text-2xl text-white">👥</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Quiénes Somos</h3>
+                            <p class="text-gray-600">Conoce nuestra historia</p>
+                        </div>
+                        <div class="card-content hidden p-8 pt-0 text-gray-700 leading-relaxed">
+                            <p>MTB Components nace de la pasión por el ciclismo de montaña. Ubicados en Santiago, Chile, somos una tienda especializada con más de 5 años de experiencia en el rubro. Nuestro equipo está formado por ciclistas apasionados que conocen cada componente y su importancia en el rendimiento de tu bicicleta. Visitanos en nuestra tienda física o explora nuestro catálogo online.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Calidad Garantizada -->
+                <div class="card-container">
+                    <div class="card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-500 shadow-xl overflow-hidden transition-all duration-500 cursor-pointer" onclick="expandCard(2)">
+                        <div class="card-header p-8 text-center">
+                            <div class="w-16 h-16 bg-green-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <span class="text-2xl text-white">✓</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Calidad Garantizada</h3>
+                            <p class="text-gray-600">Componentes confiables</p>
+                        </div>
+                        <div class="card-content hidden p-8 pt-0 text-gray-700 leading-relaxed">
+                            <p>Trabajamos exclusivamente con marcas reconocidas mundialmente en el MTB. Cada componente que vendemos ha sido seleccionado por su durabilidad, rendimiento y resistencia a las condiciones extremas del ciclismo de montaña. Ofrecemos garantía en todos nuestros productos y asesoría técnica personalizada para que encuentres el componente perfecto para tu setup.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Envíos Rápidos -->
+                <div class="card-container">
+                    <div class="card bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-orange-400 shadow-xl overflow-hidden transition-all duration-500 cursor-pointer" onclick="expandCard(3)">
+                        <div class="card-header p-8 text-center">
+                            <div class="w-16 h-16 bg-orange-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <span class="text-2xl text-white">🚚</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Envíos Rápidos</h3>
+                            <p class="text-gray-600">Transporte confiable</p>
+                        </div>
+                        <div class="card-content hidden p-8 pt-0 text-gray-700 leading-relaxed">
+                            <p>Realizamos envíos a todo Chile a través de nuestra propia empresa de transporte, garantizando la seguridad y rapidez en la entrega de tus componentes. Contamos con embalaje especializado para productos delicados y seguimiento en tiempo real. La mayoría de nuestros envíos llegan en 24-48 horas en Santiago y 2-4 días a regiones.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sección de Videos MTB -->
+        <section class="mb-16">
+            <h2 class="text-4xl font-bold text-center text-white mb-12 drop-shadow-lg">Vive la Experiencia MTB</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Video 1 - YouTube Embed -->
+                <div class="video-container bg-white/10 backdrop-blur-sm rounded-2xl border-4 border-green-400 overflow-hidden shadow-2xl">
+                    <div class="relative w-full h-64">
+                        <iframe 
+                            class="w-full h-full" 
+                            src="assets/imagenes/videos/Adrenaline Rush GoPro POV on Champery's Insane World Cup Downhill Track  RAAW Laps - RAAW Mountain Bikes (720p, h264).mp4" 
+                            title="Trail Riding Extremo" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-white mb-2">Trail Riding Extremo</h3>
+                        <p class="text-gray-200">Descubre la adrenalina del MTB en terrenos desafiantes</p>
+                    </div>
+                </div>
+
+                <!-- Video 2 - YouTube Embed -->
+                <div class="video-container bg-white/10 backdrop-blur-sm rounded-2xl border-4 border-orange-400 overflow-hidden shadow-2xl">
+                    <div class="relative w-full h-64">
+                        <iframe 
+                            class="w-full h-full" 
+                            src="assets/imagenes/videos/BAJADA FINAL RED BULL HARDLINE 2025 - Jerónimo Paez (720p, h264).mp4" 
+                            title="Componentes en Acción" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-white mb-2">Componentes en Acción</h3>
+                        <p class="text-gray-200">Ve cómo nuestros componentes rinden en competencia</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/90 backdrop-blur-sm text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Información de Contacto -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-orange-400">MTB Components</h3>
+                    <p class="text-gray-300 mb-2">📍 Santiago, Chile</p>
+                    <p class="text-gray-300 mb-2">📞 +56 9 1234 5678</p>
+                    <p class="text-gray-300">✉️ info@mtbcomponents.cl</p>
+                </div>
+
+                <!-- Enlaces Rápidos -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-green-400">Enlaces Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="pages/productos.html" class="text-gray-300 hover:text-orange-400 transition-colors">Productos</a></li>
+                        <li><a href="pages/contacto.html" class="text-gray-300 hover:text-orange-400 transition-colors">Contacto</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-orange-400 transition-colors">Garantías</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-orange-400 transition-colors">Envíos</a></li>
+                    </ul>
+                </div>
+
+                <!-- Redes Sociales -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-green-400">Síguenos</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center hover:bg-orange-600 transition-colors" title="Instagram">
+                            <span class="text-xl">📷</span>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors" title="Facebook">
+                            <span class="text-xl">📘</span>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-blue-400 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors" title="Twitter">
+                            <span class="text-xl">🐦</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 MTB Components. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

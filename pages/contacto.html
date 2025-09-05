@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - MTB Components</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    backgroundImage: {
+                        'sunset-gradient': 'linear-gradient(to bottom, #FF7F50, #FFA500, #32CD32, #228B22)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-sunset-gradient min-h-screen">
+    
+    <!-- Navegación Principal -->
+    <nav class="sticky top-0 bg-orange-500/90 backdrop-blur-sm z-30 py-4 shadow-lg">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center space-x-8">
+                <a href="../index.html" class="text-white font-semibold text-lg hover:text-green-200 transition-colors duration-300 px-6 py-2 rounded-lg hover:bg-white/10">
+                    Inicio
+                </a>
+                <a href="productos.html" class="text-white font-semibold text-lg hover:text-green-200 transition-colors duration-300 px-6 py-2 rounded-lg hover:bg-white/10">
+                    Productos
+                </a>
+                <a href="#contacto" class="text-white font-semibold text-lg bg-white/20 px-6 py-2 rounded-lg">
+                    Contacto
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header de Contacto -->
+    <header class="py-16 text-center">
+        <div class="container mx-auto px-6">
+            <h1 class="text-5xl md:text-6xl font-bold text-white mb-4 drop-shadow-2xl">
+                Contáctanos
+            </h1>
+            <p class="text-xl text-white/90 drop-shadow-lg">
+                Estamos aquí para ayudarte con tus consultas sobre componentes MTB
+            </p>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container mx-auto px-6 pb-16">
+        
+        <div class="grid lg:grid-cols-2 gap-12">
+            
+            <!-- Formulario de Contacto -->
+            <section class="bg-white/95 backdrop-blur-sm rounded-2xl border-4 border-orange-400 shadow-2xl p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+                    Envíanos tu Consulta
+                </h2>
+                
+                <form id="contactForm" class="space-y-6" novalidate>
+                    
+                    <!-- Campo Nombre -->
+                    <div class="form-group">
+                        <label for="nombre" class="block text-lg font-semibold text-gray-700 mb-2">
+                            Nombre Completo *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="nombre" 
+                            name="nombre"
+                            required
+                            autocomplete="name"
+                            placeholder="Ingresa tu nombre completo"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-orange-500 focus:ring focus:ring-orange-200 transition-all duration-300 text-lg"
+                        >
+                        <div class="error-container"></div>
+                    </div>
+
+                    <!-- Campo Email -->
+                    <div class="form-group">
+                        <label for="email" class="block text-lg font-semibold text-gray-700 mb-2">
+                            Correo Electrónico *
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email"
+                            required
+                            autocomplete="email"
+                            placeholder="tu.email@ejemplo.com"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-orange-500 focus:ring focus:ring-orange-200 transition-all duration-300 text-lg"
+                        >
+                        <div class="error-container"></div>
+                        <div class="suggestion-container text-sm text-gray-600 mt-1 hidden">
+                            💡 Sugerencia: Usa tu email principal para recibir nuestras respuestas
+                        </div>
+                    </div>
+
+                    <!-- Campo Teléfono -->
+                    <div class="form-group">
+                        <label for="telefono" class="block text-lg font-semibold text-gray-700 mb-2">
+                            Teléfono (Opcional)
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="telefono" 
+                            name="telefono"
+                            autocomplete="tel"
+                            placeholder="+56 9 1234 5678"
+                            pattern="[+]?[0-9\s\-()]+"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-orange-500 focus:ring focus:ring-orange-200 transition-all duration-300 text-lg"
+                        >
+                        <div class="error-container"></div>
+                        <div class="suggestion-container text-sm text-gray-600 mt-1">
+                            💡 Formato sugerido: +56 9 1234 5678
+                        </div>
+                    </div>
+
+                    <!-- Campo Tipo de Consulta -->
+                    <div class="form-group">
+                        <label for="tipoConsulta" class="block text-lg font-semibold text-gray-700 mb-2">
+                            Tipo de Consulta *
+                        </label>
+                        <select 
+                            id="tipoConsulta" 
+                            name="tipoConsulta"
+                            required
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-orange-500 focus:ring focus:ring-orange-200 transition-all duration-300 text-lg"
+                        >
+                            <option value="">Selecciona el tipo de consulta</option>
+                            <option value="compatibilidad">Compatibilidad de Componentes</option>
+                            <option value="garantia">Garantía y Devoluciones</option>
+                            <option value="envio">Información de Envíos</option>
+                            <option value="tecnica">Consulta Técnica</option>
+                            <option value="cotizacion">Solicitar Cotización</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                        <div class="error-container"></div>
+                    </div>
+
+                    <!-- Campo Mensaje -->
+                    <div class="form-group">
+                        <label for="mensaje" class="block text-lg font-semibold text-gray-700 mb-2">
+                            Mensaje *
+                        </label>
+                        <textarea 
+                            id="mensaje" 
+                            name="mensaje"
+                            required
+                            rows="6"
+                            placeholder="Describe tu consulta en detalle. Por ejemplo: ¿Qué componente buscas? ¿Para qué tipo de bicicleta? ¿Tienes alguna duda específica?"
+                            maxlength="1000"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-orange-500 focus:ring focus:ring-orange-200 transition-all duration-300 text-lg resize-vertical"
+                        ></textarea>
+                        <div class="error-container"></div>
+                        <div class="char-counter text-right text-sm text-gray-500 mt-1">
+                            <span id="charCount">0</span>/1000 caracteres
+                        </div>
+                    </div>
+
+                    <!-- Checkbox de términos -->
+                    <div class="form-group">
+                        <div class="flex items-start space-x-3">
+                            <input 
+                                type="checkbox" 
+                                id="aceptarTerminos" 
+                                name="aceptarTerminos"
+                                required
+                                class="mt-1 w-5 h-5 text-orange-500 border-2 border-gray-300 rounded focus:ring-orange-500"
+                            >
+                            <label for="aceptarTerminos" class="text-gray-700 text-sm">
+                                Acepto los <a href="#" class="text-orange-600 hover:text-orange-800 underline">términos y condiciones</a> y autorizo el tratamiento de mis datos personales para responder mi consulta. *
+                            </label>
+                        </div>
+                        <div class="error-container"></div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <button 
+                            type="submit" 
+                            class="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+                        >
+                            📧 Enviar Consulta
+                        </button>
+                        <button 
+                            type="button" 
+                            onclick="resetForm()"
+                            class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+                        >
+                            🗑️ Limpiar Formulario
+                        </button>
+                    </div>
+
+                </form>
+
+                <!-- Mensaje de éxito -->
+                <div id="successMessage" class="hidden mt-6 p-4 bg-green-100 border-2 border-green-400 rounded-xl">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">✅</span>
+                        <div>
+                            <h3 class="font-bold text-green-800">¡Mensaje enviado correctamente!</h3>
+                            <p class="text-green-700">Te responderemos en un plazo máximo de 24 horas.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Información de Contacto -->
+            <section class="space-y-8">
+                
+                <!-- Información de la tienda -->
+                <div class="bg-white/95 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-2xl p-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">
+                        Información de Contacto
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-xl">📍</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800 mb-1">Dirección</h3>
+                                <p class="text-gray-600">Av. Providencia 1234, Providencia<br>Santiago, Región Metropolitana<br>Chile</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-xl">📞</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800 mb-1">Teléfono</h3>
+                                <p class="text-gray-600">+56 9 1234 5678<br>Lunes a Viernes: 9:00 - 19:00<br>Sábados: 10:00 - 16:00</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-xl">✉️</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800 mb-1">Email</h3>
+                                <p class="text-gray-600">info@mtbcomponents.cl<br>ventas@mtbcomponents.cl<br>soporte@mtbcomponents.cl</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Horarios de Atención -->
+                <div class="bg-white/95 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-2xl p-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">
+                        Horarios de Atención
+                    </h2>
+                    
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                            <span class="font-semibold text-gray-800">Lunes - Viernes</span>
+                            <span class="text-gray-600">9:00 - 19:00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                            <span class="font-semibold text-gray-800">Sábados</span>
+                            <span class="text-gray-600">10:00 - 16:00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="font-semibold text-gray-800">Domingos</span>
+                            <span class="text-gray-600 font-semibold">Cerrado</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-200">
+                        <p class="text-blue-800 text-sm">
+                            <strong>💡 Tip:</strong> Para consultas técnicas específicas, te recomendamos visitarnos en tienda donde nuestros expertos pueden asesorarte personalmente.
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/90 backdrop-blur-sm text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Información de Contacto -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-orange-400">MTB Components</h3>
+                    <p class="text-gray-300 mb-2">📍 Santiago, Chile</p>
+                    <p class="text-gray-300 mb-2">📞 +56 9 1234 5678</p>
+                    <p class="text-gray-300">✉️ info@mtbcomponents.cl</p>
+                </div>
+
+                <!-- Enlaces Rápidos -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-green-400">Enlaces Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="../index.html" class="text-gray-300 hover:text-orange-400 transition-colors">Inicio</a></li>
+                        <li><a href="productos.html" class="text-gray-300 hover:text-orange-400 transition-colors">Productos</a></li>
+                        <li><a href="#contacto" class="text-gray-300 hover:text-orange-400 transition-colors">Contacto</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-orange-400 transition-colors">Garantías</a></li>
+                    </ul>
+                </div>
+
+                <!-- Redes Sociales -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4 text-green-400">Síguenos</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center hover:bg-orange-600 transition-colors" title="Instagram">
+                            <span class="text-xl">📷</span>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors" title="Facebook">
+                            <span class="text-xl">📘</span>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-blue-400 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors" title="Twitter">
+                            <span class="text-xl">🐦</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 MTB Components. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/contacto.js"></script>
+</body>
+</html>
