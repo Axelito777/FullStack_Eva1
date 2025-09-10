@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - MTB Components</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    backgroundImage: {
+                        'sunset-gradient': 'linear-gradient(to bottom, #FF7F50, #FFA500, #32CD32, #228B22)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-sunset-gradient min-h-screen">
+    
+    <!-- Navegación -->
+    <nav class="sticky top-0 bg-orange-500/90 backdrop-blur-sm z-30 py-4 shadow-lg">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center space-x-8" id="navLinks">
+                <!-- Se actualiza dinámicamente -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="py-16 text-center">
+        <div class="container mx-auto px-6">
+            <h1 class="text-5xl font-bold text-white mb-4 drop-shadow-2xl">Mi Carrito</h1>
+            <p class="text-xl text-white/90 drop-shadow-lg">Revisa tus productos seleccionados</p>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container mx-auto px-6 pb-16">
+        
+        <div class="max-w-4xl mx-auto">
+            
+            <!-- Productos del Carrito -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-orange-400 shadow-xl p-6 mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Productos en tu carrito</h2>
+                <div id="cartItems" class="space-y-4">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Resumen de Compra -->
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Total -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-xl p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Resumen</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span>Subtotal:</span>
+                            <span id="cartTotal">$0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Envío:</span>
+                            <span class="text-green-600">Gratis</span>
+                        </div>
+                        <hr class="my-2">
+                        <div class="flex justify-between font-bold text-lg">
+                            <span>Total:</span>
+                            <span id="finalTotal">$0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl border-4 border-green-400 shadow-xl p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Finalizar Compra</h3>
+                    <div class="space-y-4">
+                        <button 
+                            onclick="checkout()" 
+                            class="w-full bg-gradient-to-r from-green-500 to-orange-500 text-white font-bold py-3 px-6 rounded-lg hover:from-green-600 hover:to-orange-600 transition-all duration-300"
+                        >
+                            Procesar Compra
+                        </button>
+                        <a 
+                            href="productos.html" 
+                            class="block w-full text-center bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg hover:bg-gray-400 transition-colors"
+                        >
+                            Seguir Comprando
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/90 backdrop-blur-sm text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-gray-400">&copy; 2024 MTB Components. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../js/carrito.js"></script>
+    <script>
+        // Actualizar navegación y mostrar carrito al cargar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar si usuario está logueado
+            const user = getCurrentUser();
+            if (!user) {
+                alert('Debes iniciar sesión para ver tu carrito');
+                window.location.href = 'auth.html';
+                return;
+            }
+            
+            updateNavigation();
+            displayCart();
+            updateCartCount();
+        });
+
+        // Función para actualizar navegación (básica)
+        function updateNavigation() {
+            const user = getCurrentUser();
+            const navLinks = document.getElementById('navLinks');
+            
+            navLinks.innerHTML = `
+                <a href="../index.html" class="text-white font-semibold text-lg hover:text-green-200 transition-colors duration-300 px-6 py-2 rounded-lg hover:bg-white/10">
+                    Inicio
+                </a>
+                <a href="productos.html" class="text-white font-semibold text-lg hover:text-green-200 transition-colors duration-300 px-6 py-2 rounded-lg hover:bg-white/10">
+                    Productos
+                </a>
+                <a href="#" class="text-white font-semibold text-lg bg-white/20 px-6 py-2 rounded-lg">
+                    Carrito
+                </a>
+                <a href="contacto.html" class="text-white font-semibold text-lg hover:text-green-200 transition-colors duration-300 px-6 py-2 rounded-lg hover:bg-white/10">
+                    Contacto
+                </a>
+                <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">
+                    Cerrar Sesión
+                </button>
+            `;
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('cart');
+            window.location.href = 'auth.html';
+        }
+
+        // Actualizar total final
+        function displayCart() {
+            const cart = getCart();
+            const cartContainer = document.getElementById('cartItems');
+            const totalElement = document.getElementById('cartTotal');
+            const finalTotalElement = document.getElementById('finalTotal');
+            
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '<p class="text-center text-gray-500 py-8">Tu carrito está vacío</p>';
+                totalElement.textContent = '$0';
+                finalTotalElement.textContent = '$0';
+                return;
+            }
+            
+            let total = 0;
+            cartContainer.innerHTML = '';
+            
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'bg-gray-50 p-4 rounded-lg flex justify-between items-center';
+                itemDiv.innerHTML = `
+                    <div>
+                        <h3 class="font-semibold text-gray-800">${item.name}</h3>
+                        <p class="text-gray-600">$${item.price.toLocaleString()} c/u</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button onclick="changeQuantity('${item.id}', -1)" class="bg-red-500 text-white w-8 h-8 rounded-full hover:bg-red-600">-</button>
+                        <span class="font-semibold text-lg min-w-8 text-center">${item.quantity}</span>
+                        <button onclick="changeQuantity('${item.id}', 1)" class="bg-green-500 text-white w-8 h-8 rounded-full hover:bg-green-600">+</button>
+                        <button onclick="removeFromCart('${item.id}')" class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 ml-2">Eliminar</button>
+                    </div>
+                `;
+                cartContainer.appendChild(itemDiv);
+            });
+            
+            totalElement.textContent = `$${total.toLocaleString()}`;
+            finalTotalElement.textContent = `$${total.toLocaleString()}`;
+        }
+    </script>
+</body>
+</html>
